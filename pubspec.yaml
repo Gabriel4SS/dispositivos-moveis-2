@@ -1,19 +1,6 @@
-name: exercicios_flutter_abas
-description: Todos os exercicios Flutter em um unico app com abas
-publish_to: 'none'
-version: 1.0.0+1
-
-environment:
-  sdk: '>=2.18.0 <3.0.0'
-
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.2
-  path_provider: ^2.0.11
-  sqflite: ^2.2.0+3
+  sqflite: ^2.2.8+4
   path: ^1.8.3
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
+  http: ^1.1.0
