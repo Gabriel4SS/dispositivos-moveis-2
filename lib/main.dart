@@ -1,71 +1,75 @@
 import 'package:flutter/material.dart';
-import 'package:teste/ex1.dart';
-import 'package:teste/ex2.dart';
-import 'package:teste/ex3.dart';
-import 'package:teste/ex4.dart';
-import 'package:teste/ex5.dart';
-import 'package:teste/ex5_2.dart';
-
+import 'exercises/exercise1.dart';
+import 'exercises/exercise2.dart';
+import 'exercises/exercise3.dart';
+import 'exercises/exercise4.dart';
+import 'exercises/exercise5.dart';
+import 'exercises/exercise6.dart';
+import 'exercises/exercise7.dart';
+import 'exercises/exercise8.dart';
+import 'exercises/exercise9.dart';
 void main() {
   runApp(MyApp());
 }
 
-/// APP PRINCIPAL
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: "/", // rota inicial
-      routes: {
-        "/": (context) => MenuPage(),
-        "/ex1": (context) => Ex1(),
-        "/ex2": (context) => EX2(),
-        "/ex3": (context) => EX3(),
-        "/ex4": (context) => EX4(),
-        "/ex5": (context) => EX5(),
-        "/ex5_2": (context) => EX5_2(),
-
-      },
+      title: 'Exercícios Flutter',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: HomeScreen(),
     );
   }
 }
 
-/// MENU INICIAL
-class MenuPage extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+
+  final List<Widget> _tabs = [
+    Exercise1(),
+    Exercise2(),   
+    Exercise3(),
+    Exercise4(),
+    Exercise5(),
+    Exercise6(),
+    Exercise7(),
+    Exercise8(),
+    Exercise9(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Escolha o Exercício")),
-      body: ListView(
-        padding: EdgeInsets.all(20),
-        children: [
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex1"),
-            child: Text("Exercício 1 - Conversão de temperatura"),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex2"),
-            child: Text("Exercício 2 - Média Aritmética"),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex3"),
-            child: Text("Exercício 3 - Desconto"),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex4"),
-            child: Text("Exercício 4 - Área do Retângulo"),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex5"),
-            child: Text("Exercício 5.1 - Lista de Compras"),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, "/ex5_2"),
-            child: Text("Exercício 5.2 - Cadastro de Tarefas"),
-          ),
+      body: _tabs[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.event), label: 'Eventos'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Compras'),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Diário'),
+          BottomNavigationBarItem(icon: Icon(Icons.lock), label: 'Senhas'),
+          BottomNavigationBarItem(icon: Icon(Icons.work), label: 'Projetos'),
+          BottomNavigationBarItem(icon: Icon(Icons.check_circle), label: 'Tarefas'),
+          BottomNavigationBarItem(icon: Icon(Icons.movie), label: 'Filmes'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'E-book'),
+          BottomNavigationBarItem(icon: Icon(Icons.inventory), label: 'Inventário'),
         ],
       ),
     );
   }
 }
+
+

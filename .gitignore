@@ -12,6 +12,7 @@ web/
 windows/
 ios/
 android/
+test/
 
 # Arquivos de IDE
 .idea/
@@ -25,6 +26,7 @@ Thumbs.db
 
 # Arquivos de lock e cache
 pubspec.lock
+node_modules/
 
 # Arquivos de testes locais
 test/
